@@ -15,11 +15,17 @@ def overlap3(a: Interval, b: Interval, c: Interval) -> Interval | None:
 
 def move_interval(move: Move) -> Interval:
     """
-    Path envelope I(M): hull of all constituent pivot intervals.
+    I(M) for overlap tests: hull of the move's **endpoints** (分型 K / 端点中枢).
 
-    This is the programmable default; alternative endpoint-only definitions
-    can replace this function without touching A4–A8.
+    Using the full path envelope makes almost every later stroke overlap an open
+    pivot (假延伸). Endpoint hull matches the recursive “共享端点” model and
+    yields usable 中枢 leave/extend behavior.
     """
+    return move.start.interval.union_hull(move.end.interval)
+
+
+def move_path_envelope(move: Move) -> Interval:
+    """Full hull of every pivot on the path (diagnostic / optional)."""
     iv = move.pivots[0].interval
     for p in move.pivots[1:]:
         iv = iv.union_hull(p.interval)
@@ -60,16 +66,26 @@ def include_merge(bars: list[KLine], trend: Direction | None = None) -> list[KLi
                     inferred = Direction.DOWN
             direction = inferred or Direction.UP
             if direction == Direction.UP:
+                later = bar if bar.t >= prev.t else prev
                 merged = KLine(
                     t=max(prev.t, bar.t),
                     high=max(prev.high, bar.high),
                     low=max(prev.low, bar.low),
+                    close=later.close,
+                    open=later.open,
+                    volume=later.volume,
+                    time_label=later.time_label,
                 )
             else:
+                later = bar if bar.t >= prev.t else prev
                 merged = KLine(
                     t=max(prev.t, bar.t),
                     high=min(prev.high, bar.high),
                     low=min(prev.low, bar.low),
+                    close=later.close,
+                    open=later.open,
+                    volume=later.volume,
+                    time_label=later.time_label,
                 )
             out[-1] = merged
         else:

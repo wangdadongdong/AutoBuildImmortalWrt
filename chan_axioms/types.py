@@ -52,22 +52,31 @@ class Interval:
 
 @dataclass(frozen=True, slots=True)
 class KLine:
-    """Atomic bar. Time is strictly ordered by `t`."""
+    """Atomic bar. Time is strictly ordered by `t` (int ordinal or unix)."""
 
     t: int
     high: float
     low: float
     close: float | None = None
+    open: float | None = None
+    volume: float | None = None
+    time_label: str | None = None  # e.g. "2025-03-15" for reports
 
     def __post_init__(self) -> None:
         if self.high < self.low:
             raise ValueError(f"KLine high < low at t={self.t}")
         if self.close is None:
             object.__setattr__(self, "close", (self.high + self.low) / 2)
+        if self.open is None:
+            object.__setattr__(self, "open", self.close)
 
     @property
     def interval(self) -> Interval:
         return Interval(self.low, self.high)
+
+    @property
+    def label(self) -> str:
+        return self.time_label or str(self.t)
 
 
 @dataclass(frozen=True, slots=True)

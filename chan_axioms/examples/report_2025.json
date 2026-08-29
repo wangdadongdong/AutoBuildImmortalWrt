@@ -1,0 +1,59 @@
+{
+  "symbol": "SYNTH",
+  "year": 2025,
+  "range": {
+    "from": "2025-01-01",
+    "to": "2025-12-31"
+  },
+  "summary": {
+    "bars_in": 261,
+    "bars_merged": 129,
+    "fenxings": 76,
+    "levels": [
+      {
+        "level": 0,
+        "moves": 12,
+        "pivots_completed": 0,
+        "pivots_open": 0,
+        "pivot_total": 0
+      },
+      {
+        "level": 1,
+        "moves": 0,
+        "pivots_completed": 1,
+        "pivots_open": 1,
+        "pivot_total": 2
+      }
+    ]
+  },
+  "pivots": [
+    {
+      "level": 1,
+      "index": 0,
+      "zd": 107.6957,
+      "zg": 114.1528,
+      "completed": true,
+      "constituents": 9,
+      "start_label": "2025-01-07",
+      "end_label": "2025-09-18",
+      "interval_width": 6.457099999999997
+    },
+    {
+      "level": 1,
+      "index": 1,
+      "zd": 114.748,
+      "zg": 118.5421,
+      "completed": false,
+      "constituents": 3,
+      "start_label": "2025-09-18",
+      "end_label": "2025-12-23",
+      "interval_width": 3.7941000000000003
+    }
+  ],
+  "level0_moves": 12,
+  "notes": [
+    "Levels advance strictly +1 (no 跳).",
+    "Pivot constituents are always previous-level moves (no 串).",
+    "Point --csv at your home-PC OHLC file to replace synth data."
+  ]
+}
