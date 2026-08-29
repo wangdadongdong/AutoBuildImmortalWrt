@@ -82,17 +82,18 @@ class KLine:
 @dataclass(frozen=True, slots=True)
 class Pivot:
     """
-    Level-n pivot (中枢).
+    Level-n 中枢.
 
     Level 0: exactly one K-line (A1).
-    Level n+1: overlap of ≥3 level-n moves (A4), optionally extended (A7).
+    Level 1: a valid 笔 (A_bi) — 笔≡中枢, not 走势.
+    Level ≥2: inductive 中枢 from prior-level 走势 (still only +1).
     """
 
     level: int
     interval: Interval
     # Level 0 only
     kline: KLine | None = None
-    # Level ≥1: ordered constituent moves at level-1
+    # Level ≥1: ordered constituent 走势 at level-1
     constituents: tuple[Move, ...] = ()
     completed: bool = False
 
@@ -126,7 +127,7 @@ class Pivot:
 
 @dataclass(frozen=True, slots=True)
 class Move:
-    """Level-n directed move (走势): ordered path of level-n pivots."""
+    """Level-n 走势: directed path of level-n 中枢. Not a 笔."""
 
     level: int
     direction: Direction

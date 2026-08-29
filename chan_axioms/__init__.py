@@ -1,14 +1,26 @@
-"""Strict recursive Chan-lun axiom system (no level mix, no level skip).
-
-Quick start (on your home PC with last year's data)::
-
-    python3 -m chan_axioms run --csv /path/to/ohlc.csv --year 2025 --out out/report.json
-
-Dry-run with synthetic 2025 bars::
-
-    python3 -m chan_axioms synth --year 2025 --out data/synth_2025.csv
-    python3 -m chan_axioms run --csv data/synth_2025.csv --year 2025
 """
+Two-layer recursive Chan axiom model (corrected).
+
+Only two recursive sorts — not 分型→笔→线段 three-layer counting:
+
+  1. 中枢 Pivot
+       base:    every K-line is Pivot(0)          (A1)
+       induct:  a valid 笔 is Pivot(n+1)          (A_bi)
+                笔 ≡ 中枢, 笔 ≠ 走势
+
+  2. 走势 Move + 分型 Fenxing
+       分型 = two opposite 走势 sharing one 中枢  (A3)
+       顶分型: 先上后下；底分型: 先下后上
+
+笔的充要条件 (A_bi)
+-------------------
+顶分型与底分型之间，至少存在一根 K，其方向与左右两侧都相反
+（左侧同向、右侧同向、中间反向），方可成笔；该笔即上一级中枢。
+
+禁止：级别串 (constituents 必须同级)、级别跳 (level 只 +1)。
+"""
+
+from __future__ import annotations
 
 from .types import Direction, Fenxing, FenxingKind, Interval, KLine, Move, Pivot
 from .intervals import include_merge, move_interval, overlap3
@@ -17,6 +29,12 @@ from .invariants import check_all, InvariantError
 from .engine import analyze, AnalysisResult
 from .data import load_csv, filter_year
 from .report import build_report, format_text, write_report
+from .structure import (
+    bar_direction,
+    has_opposite_middle_bar,
+    strokes_from_bars,
+    bis_as_pivots,
+)
 
 __all__ = [
     "Direction",
@@ -43,4 +61,8 @@ __all__ = [
     "build_report",
     "format_text",
     "write_report",
+    "bar_direction",
+    "has_opposite_middle_bar",
+    "strokes_from_bars",
+    "bis_as_pivots",
 ]

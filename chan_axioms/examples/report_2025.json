@@ -9,6 +9,7 @@
     "bars_in": 261,
     "bars_merged": 129,
     "fenxings": 76,
+    "bi_as_pivot": 12,
     "levels": [
       {
         "level": 0,
@@ -19,35 +20,177 @@
       },
       {
         "level": 1,
+        "moves": 4,
+        "pivots_completed": 12,
+        "pivots_open": 0,
+        "pivot_total": 12
+      },
+      {
+        "level": 2,
         "moves": 0,
-        "pivots_completed": 1,
+        "pivots_completed": 0,
         "pivots_open": 1,
-        "pivot_total": 2
+        "pivot_total": 1
       }
-    ]
+    ],
+    "model": "two-layer (中枢 ↔ 分型/走势); 笔≡中枢"
   },
   "pivots": [
     {
       "level": 1,
       "index": 0,
-      "zd": 107.6957,
-      "zg": 114.1528,
+      "zd": 99.0197,
+      "zg": 110.0438,
       "completed": true,
-      "constituents": 9,
-      "start_label": "2025-01-07",
-      "end_label": "2025-09-18",
-      "interval_width": 6.457099999999997
+      "constituents": 3,
+      "is_bi": true,
+      "start_label": "2025-01-03",
+      "end_label": "2025-03-13",
+      "interval_width": 11.024100000000004
     },
     {
       "level": 1,
       "index": 1,
-      "zd": 114.748,
-      "zg": 118.5421,
+      "zd": 104.5215,
+      "zg": 110.0438,
+      "completed": true,
+      "constituents": 3,
+      "is_bi": true,
+      "start_label": "2025-03-11",
+      "end_label": "2025-03-18",
+      "interval_width": 5.522300000000001
+    },
+    {
+      "level": 1,
+      "index": 2,
+      "zd": 104.5215,
+      "zg": 114.1528,
+      "completed": true,
+      "constituents": 3,
+      "is_bi": true,
+      "start_label": "2025-03-13",
+      "end_label": "2025-04-01",
+      "interval_width": 9.631299999999996
+    },
+    {
+      "level": 1,
+      "index": 3,
+      "zd": 110.7235,
+      "zg": 114.1528,
+      "completed": true,
+      "constituents": 3,
+      "is_bi": true,
+      "start_label": "2025-03-24",
+      "end_label": "2025-04-25",
+      "interval_width": 3.429299999999998
+    },
+    {
+      "level": 1,
+      "index": 4,
+      "zd": 110.7235,
+      "zg": 117.1262,
+      "completed": true,
+      "constituents": 3,
+      "is_bi": true,
+      "start_label": "2025-04-21",
+      "end_label": "2025-06-11",
+      "interval_width": 6.402699999999996
+    },
+    {
+      "level": 1,
+      "index": 5,
+      "zd": 110.5671,
+      "zg": 117.1262,
+      "completed": true,
+      "constituents": 3,
+      "is_bi": true,
+      "start_label": "2025-06-04",
+      "end_label": "2025-06-19",
+      "interval_width": 6.559100000000001
+    },
+    {
+      "level": 1,
+      "index": 6,
+      "zd": 110.5671,
+      "zg": 116.1561,
+      "completed": true,
+      "constituents": 3,
+      "is_bi": true,
+      "start_label": "2025-06-16",
+      "end_label": "2025-07-25",
+      "interval_width": 5.588999999999999
+    },
+    {
+      "level": 1,
+      "index": 7,
+      "zd": 110.6373,
+      "zg": 116.1561,
+      "completed": true,
+      "constituents": 3,
+      "is_bi": true,
+      "start_label": "2025-07-18",
+      "end_label": "2025-09-04",
+      "interval_width": 5.518799999999999
+    },
+    {
+      "level": 1,
+      "index": 8,
+      "zd": 110.6373,
+      "zg": 126.7779,
+      "completed": true,
+      "constituents": 3,
+      "is_bi": true,
+      "start_label": "2025-08-28",
+      "end_label": "2025-10-28",
+      "interval_width": 16.140600000000006
+    },
+    {
+      "level": 1,
+      "index": 9,
+      "zd": 101.2384,
+      "zg": 126.7779,
+      "completed": true,
+      "constituents": 3,
+      "is_bi": true,
+      "start_label": "2025-10-22",
+      "end_label": "2025-11-04",
+      "interval_width": 25.539500000000004
+    },
+    {
+      "level": 1,
+      "index": 10,
+      "zd": 101.2384,
+      "zg": 106.6553,
+      "completed": true,
+      "constituents": 3,
+      "is_bi": true,
+      "start_label": "2025-10-28",
+      "end_label": "2025-11-21",
+      "interval_width": 5.416899999999998
+    },
+    {
+      "level": 1,
+      "index": 11,
+      "zd": 98.0427,
+      "zg": 106.6553,
+      "completed": true,
+      "constituents": 3,
+      "is_bi": true,
+      "start_label": "2025-11-14",
+      "end_label": "2025-12-24",
+      "interval_width": 8.6126
+    },
+    {
+      "level": 2,
+      "index": 0,
+      "zd": 110.5671,
+      "zg": 116.1561,
       "completed": false,
       "constituents": 3,
-      "start_label": "2025-09-18",
-      "end_label": "2025-12-23",
-      "interval_width": 3.7941000000000003
+      "is_bi": false,
+      "start_label": "2025-04-21",
+      "end_label": "2025-11-04",
+      "interval_width": 5.588999999999999
     }
   ],
   "level0_moves": 12,

@@ -1,3 +1,8 @@
+# Two-layer model (corrected):
+#   中枢 ↔ 分型/走势
+#   笔 ≡ 中枢 (not 走势)
+#   顶底分型之间须有「与左右两侧方向相反」的 K 才成笔
+#
 # Usage on your home PC
 #
 # 1) Export last year OHLC to CSV with headers (EN or CN):
