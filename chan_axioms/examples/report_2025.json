@@ -1,5 +1,5 @@
 {
-  "symbol": "SYNTH",
+  "symbol": "synth_2025",
   "year": 2025,
   "range": {
     "from": "2025-01-01",
@@ -8,32 +8,29 @@
   "summary": {
     "bars_in": 261,
     "bars_merged": 129,
-    "fenxings": 76,
-    "bi_as_pivot": 12,
+    "fenxings_L0": 76,
     "levels": [
       {
         "level": 0,
         "moves": 12,
-        "pivots_completed": 0,
-        "pivots_open": 0,
-        "pivot_total": 0
+        "pivots": 129,
+        "open": 0
       },
       {
         "level": 1,
-        "moves": 4,
-        "pivots_completed": 12,
-        "pivots_open": 0,
-        "pivot_total": 12
+        "moves": 0,
+        "pivots": 12,
+        "open": 0
       },
       {
         "level": 2,
         "moves": 0,
-        "pivots_completed": 0,
-        "pivots_open": 1,
-        "pivot_total": 1
+        "pivots": 0,
+        "open": 0
       }
     ],
-    "model": "two-layer (中枢 ↔ 分型/走势); 笔≡中枢"
+    "model": "two-layer self-similar (Pivot↔Move/Fenxing); no Bi/Xianduan",
+    "axioms": "A0–A9 in chan_axioms.formal"
   },
   "pivots": [
     {
@@ -43,7 +40,6 @@
       "zg": 110.0438,
       "completed": true,
       "constituents": 3,
-      "is_bi": true,
       "start_label": "2025-01-03",
       "end_label": "2025-03-13",
       "interval_width": 11.024100000000004
@@ -55,7 +51,6 @@
       "zg": 110.0438,
       "completed": true,
       "constituents": 3,
-      "is_bi": true,
       "start_label": "2025-03-11",
       "end_label": "2025-03-18",
       "interval_width": 5.522300000000001
@@ -67,7 +62,6 @@
       "zg": 114.1528,
       "completed": true,
       "constituents": 3,
-      "is_bi": true,
       "start_label": "2025-03-13",
       "end_label": "2025-04-01",
       "interval_width": 9.631299999999996
@@ -79,7 +73,6 @@
       "zg": 114.1528,
       "completed": true,
       "constituents": 3,
-      "is_bi": true,
       "start_label": "2025-03-24",
       "end_label": "2025-04-25",
       "interval_width": 3.429299999999998
@@ -91,7 +84,6 @@
       "zg": 117.1262,
       "completed": true,
       "constituents": 3,
-      "is_bi": true,
       "start_label": "2025-04-21",
       "end_label": "2025-06-11",
       "interval_width": 6.402699999999996
@@ -103,7 +95,6 @@
       "zg": 117.1262,
       "completed": true,
       "constituents": 3,
-      "is_bi": true,
       "start_label": "2025-06-04",
       "end_label": "2025-06-19",
       "interval_width": 6.559100000000001
@@ -115,7 +106,6 @@
       "zg": 116.1561,
       "completed": true,
       "constituents": 3,
-      "is_bi": true,
       "start_label": "2025-06-16",
       "end_label": "2025-07-25",
       "interval_width": 5.588999999999999
@@ -127,7 +117,6 @@
       "zg": 116.1561,
       "completed": true,
       "constituents": 3,
-      "is_bi": true,
       "start_label": "2025-07-18",
       "end_label": "2025-09-04",
       "interval_width": 5.518799999999999
@@ -139,7 +128,6 @@
       "zg": 126.7779,
       "completed": true,
       "constituents": 3,
-      "is_bi": true,
       "start_label": "2025-08-28",
       "end_label": "2025-10-28",
       "interval_width": 16.140600000000006
@@ -151,7 +139,6 @@
       "zg": 126.7779,
       "completed": true,
       "constituents": 3,
-      "is_bi": true,
       "start_label": "2025-10-22",
       "end_label": "2025-11-04",
       "interval_width": 25.539500000000004
@@ -163,7 +150,6 @@
       "zg": 106.6553,
       "completed": true,
       "constituents": 3,
-      "is_bi": true,
       "start_label": "2025-10-28",
       "end_label": "2025-11-21",
       "interval_width": 5.416899999999998
@@ -175,28 +161,15 @@
       "zg": 106.6553,
       "completed": true,
       "constituents": 3,
-      "is_bi": true,
       "start_label": "2025-11-14",
       "end_label": "2025-12-24",
       "interval_width": 8.6126
-    },
-    {
-      "level": 2,
-      "index": 0,
-      "zd": 110.5671,
-      "zg": 116.1561,
-      "completed": false,
-      "constituents": 3,
-      "is_bi": false,
-      "start_label": "2025-04-21",
-      "end_label": "2025-11-04",
-      "interval_width": 5.588999999999999
     }
   ],
   "level0_moves": 12,
   "notes": [
-    "Levels advance strictly +1 (no 跳).",
-    "Pivot constituents are always previous-level moves (no 串).",
+    "Ontology: Pivot / Move / Fenxing only (no Bi, no Xianduan).",
+    "A5 self-similar: 中枢_n carrier → 中枢_{n+1}; no 串 / no 跳.",
     "Point --csv at your home-PC OHLC file to replace synth data."
   ]
 }

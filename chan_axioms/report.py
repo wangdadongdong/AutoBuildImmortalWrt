@@ -29,8 +29,8 @@ def build_report(
         "pivots": events,
         "level0_moves": len(l0.moves) if l0 else 0,
         "notes": [
-            "Levels advance strictly +1 (no 跳).",
-            "Pivot constituents are always previous-level moves (no 串).",
+            "Ontology: Pivot / Move / Fenxing only (no Bi, no Xianduan).",
+            "A5 self-similar: 中枢_n carrier → 中枢_{n+1}; no 串 / no 跳.",
             "Point --csv at your home-PC OHLC file to replace synth data.",
         ],
     }
@@ -48,13 +48,14 @@ def format_text(report: dict) -> str:
     lines = [
         f"symbol={report.get('symbol')} year={report.get('year')}",
         f"range={report['range']['from']} → {report['range']['to']}",
-        f"bars_in={s['bars_in']} merged={s['bars_merged']} fenxings={s['fenxings']}",
+        f"bars_in={s['bars_in']} merged={s['bars_merged']} fenxings_L0={s.get('fenxings_L0', s.get('fenxings'))}",
+        f"model={s.get('model')}",
         "levels:",
     ]
     for row in s["levels"]:
+        piv = row.get("pivots", row.get("pivots_completed", 0))
         lines.append(
-            f"  L{row['level']}: moves={row['moves']} "
-            f"pivots_done={row['pivots_completed']} open={row['pivots_open']}"
+            f"  L{row['level']}: moves={row['moves']} pivots={piv} open={row.get('open', row.get('pivots_open', 0))}"
         )
     lines.append(f"pivot_events={len(report.get('pivots', []))}")
     return "\n".join(lines)

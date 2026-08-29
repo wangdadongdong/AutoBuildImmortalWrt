@@ -82,18 +82,16 @@ class KLine:
 @dataclass(frozen=True, slots=True)
 class Pivot:
     """
-    Level-n 中枢.
+    Level-n 中枢 (the only inductive spatial atom).
 
-    Level 0: exactly one K-line (A1).
-    Level 1: a valid 笔 (A_bi) — 笔≡中枢, not 走势.
-    Level ≥2: inductive 中枢 from prior-level 走势 (still only +1).
+    Level 0: one K-line (A1).
+    Level n+1: produced only by A5 from a level-n carrier (self-similar).
+    There is no separate「笔」sort.
     """
 
     level: int
     interval: Interval
-    # Level 0 only
     kline: KLine | None = None
-    # Level ≥1: ordered constituent 走势 at level-1
     constituents: tuple[Move, ...] = ()
     completed: bool = False
 
@@ -127,7 +125,7 @@ class Pivot:
 
 @dataclass(frozen=True, slots=True)
 class Move:
-    """Level-n 走势: directed path of level-n 中枢. Not a 笔."""
+    """Level-n 走势: directed path of level-n 中枢."""
 
     level: int
     direction: Direction
